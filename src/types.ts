@@ -1,0 +1,9 @@
+export type TaskStatus = 'Backlog' | 'Ready' | 'In Progress' | 'Blocked' | 'Review' | 'Done'
+export type Task = { id: string; title: string; description: string; status: TaskStatus; owner: string; due_date: string; priority: 'Low'|'Medium'|'High'; created_at?: string }
+export type Decision = { id: string; title: string; context: string; outcome: string; decided_on: string; owner: string; created_at?: string }
+export type Meeting = { id: string; title: string; scheduled_at: string; agenda: string; notes: string; created_at?: string }
+export type Resource = { id: string; title: string; url: string; category: string; note: string; created_at?: string }
+export type SharedLink = { id: string; label: string; url: string; created_at?: string }
+export type Poll = { id: string; question: string; options: string[]; votes: Record<string, number>; status: 'Open'|'Closed'; created_at?: string }
+export type TeamMember = { id: string; name: string; role: string; email: string; linkedin: string; location: string }
+export type WorkspaceData = { tasks: Task[]; decisions: Decision[]; meetings: Meeting[]; resources: Resource[]; links: SharedLink[]; polls: Poll[] }
